@@ -6,7 +6,7 @@
 
 书中的框架和经验往往停留在摘要或笔记里，到了实际任务中，仍然缺少明确的输入、操作步骤、判断条件和输出标准。本项目提供一个供 Agent 读取的技能指令包，将这些内容整理成可复用的任务技能，同时保留出处、适用范围和未解决的问题。
 
-参考 [仓颉 cangjie-skill](https://github.com/kangarooking/cangjie-skill) 的方法提取与验证思路，重点完善证据追踪、不同文体的筛选、冲突和缺失处理，以及技能包的独立使用。没有足够依据时会说明缺口，而不是编出一套步骤。
+本项目围绕证据追踪、不同文体的筛选、冲突与缺失处理以及技能包的独立使用进行设计。没有足够依据时会说明缺口，而不是编出一套步骤。
 
 ## 主要功能
 
@@ -117,6 +117,6 @@ python -X utf8 <skill-creator目录>/scripts/quick_validate.py methodology-to-sk
 
 - `methodology-to-skill/`：可复制使用的技能包，无运行脚本。
 - `tests/`：文章样本、请求、检查项、实际产物与评测记录。
-- `research/`：GitHub 调研、固定版本参考和上游许可。
+- `research/`：前期调研与参考记录。
 
-本项目原创内容采用 [MIT](LICENSE) 许可。参考了 [cangjie-skill](https://github.com/kangarooking/cangjie-skill)、[virgiliojr94/book-to-skill](https://github.com/virgiliojr94/book-to-skill) 和 [apple-ouyang/book-to-skill](https://github.com/apple-ouyang/book-to-skill)；保存的第三方文件遵循各自 [MIT 许可](research/github/licenses/)。用户输入的书籍和文章不因本项目开源而获得再分发许可。
+本项目原创内容采用 [MIT](LICENSE) 许可；仓库内留存的第三方参考材料遵循各自原始许可（详见 `LICENSE`）。用户输入的书籍和文章不因本项目开源而获得再分发许可。
