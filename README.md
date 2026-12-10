@@ -2,11 +2,33 @@
 
 把书籍、文章、课程和访谈中的方法提炼成 **有来源依据、能处理新输入、可以实际测试** 的 Agent Skill。适合拆书和工作流沉淀；普通摘要无需走蒸馏流程。
 
+> Distill books, articles, courses, and interviews into traceable, executable, and testable Agent Skills (`SKILL.md`)—preserving source citations, applicability boundaries, and unresolved gaps rather than inventing steps.
+
 ## 项目解决什么问题
 
 书中的框架和经验往往停留在摘要或笔记里，到了实际任务中，仍然缺少明确的输入、操作步骤、判断条件和输出标准。本项目提供一个供 Agent 读取的技能指令包，将这些内容整理成可复用的任务技能，同时保留出处、适用范围和未解决的问题。
 
 本项目围绕证据追踪、不同文体的筛选、冲突与缺失处理以及技能包的独立使用进行设计。没有足够依据时会说明缺口，而不是编出一套步骤。
+
+### 核心工作流与适用边界
+
+```mermaid
+flowchart LR
+    A["输入原文 / 文件 / 链接"] --> B["1. 确定范围与来源地图"]
+    B --> C["2. 按文体筛选可执行单元"]
+    C --> D{"存在合格可执行单元？"}
+    D -- "是" --> E["3. 编写 SKILL.md 与包内证据"]
+    E --> F["4. 新输入实测与修订"]
+    F --> G["交付技能包、来源报告与评测记录"]
+    D -- "否" --> H["仅交付范围与缺口报告（不造空技能）"]
+```
+
+| 场景类型 | 是否适用 | 说明 |
+|---|---|---|
+| 拆书 / 教程 / 访谈沉淀为可执行工作流 | 适用 | 提炼输入、步骤、判断分支、公式与停止条件，并保留原文出处 |
+| 多来源资料对照与规则整合 | 适用 | 区分共识、冲突与适用边界，仅保留有依据的动作并暂停分歧动作 |
+| 普通文章摘要、书评、读书笔记 | 不适用 | 无需走蒸馏流程，直接常规总结即可 |
+| 仅解释或套用已有方法、仅有书名无原文 | 不适用 | 需补充可核验原文后再蒸馏，不靠记忆补全内容 |
 
 ## 主要功能
 
@@ -34,6 +56,31 @@ if (Test-Path -LiteralPath $target) {
 New-Item -ItemType Directory -Path $skillRoot -Force | Out-Null
 Copy-Item -LiteralPath '.\methodology-to-skill' -Destination $skillRoot -Recurse
 ```
+
+**macOS / Linux（Bash / Zsh，Codex 目录示例）**：
+
+```bash
+CODEX_ROOT="${CODEX_HOME:-$HOME/.codex}"
+SKILL_ROOT="$CODEX_ROOT/skills"
+TARGET="$SKILL_ROOT/methodology-to-skill"
+if [ -e "$TARGET" ]; then
+  echo "目标技能目录已存在，请先备份并处理现有版本。" >&2
+  exit 1
+fi
+mkdir -p "$SKILL_ROOT"
+cp -R ./methodology-to-skill "$SKILL_ROOT/"
+```
+
+**常见 Agent 宿主参考目录**（将 `methodology-to-skill` 整个文件夹复制到对应路径下即可）：
+
+| Agent 宿主 | 常见用户级技能目录 | 常见项目级技能目录 |
+|---|---|---|
+| Codex | `~/.codex/skills/`（或 `$CODEX_HOME/skills/`） | `.codex/skills/` |
+| Claude Code | `~/.claude/skills/` | `.claude/skills/` |
+| Antigravity | `~/.agents/skills/` | `.agents/skills/` |
+| Cursor | `~/.cursor/skills/` | `.cursor/skills/` |
+
+> 不同版本或自定义配置的宿主路径可能略有差异，请以宿主实际文档为准；若不想整仓克隆（仓库内包含 `tests/` 测试产物），也可以仅复制或下载 `methodology-to-skill/` 目录使用。
 
 复制范围包括 `SKILL.md`、`agents/`、`references/` 和 `LICENSE`。随后按宿主的技能加载方式启用；若尚未识别，可新建会话后尝试显式调用。也可以直接采用下面的本地读取方式体验。
 
